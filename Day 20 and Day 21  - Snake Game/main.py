@@ -15,12 +15,13 @@ food = Food()
 score = Scoreboard()
 
 screen.listen()
-screen.onkey(snake.up,"Up")
-screen.onkey(snake.down,"Down")
-screen.onkey(snake.left,"Left")
-screen.onkey(snake.right,"Right")
+screen.onkey(snake.up, "Up")
+screen.onkey(snake.down, "Down")
+screen.onkey(snake.left, "Left")
+screen.onkey(snake.right, "Right")
 
 is_game_over = False
+move_speed = 0.1
 
 while not is_game_over:
     screen.update()
@@ -31,8 +32,13 @@ while not is_game_over:
         food.refresh()
         snake.extend()
         score.increase()
-
-    if snake.segments[0].xcor() > 280 or snake.segments[0].xcor() < -280 or snake.segments[0].ycor() > 280 or snake.segments[0].ycor() < -280:
+        move_speed = max(0.04, move_speed * 0.95)
+    if (
+        snake.segments[0].xcor() > 280
+        or snake.segments[0].xcor() < -280
+        or snake.segments[0].ycor() > 280
+        or snake.segments[0].ycor() < -280
+    ):
         is_game_over = True
         score.game_over()
 
@@ -40,9 +46,6 @@ while not is_game_over:
         if snake.segments[0].distance(segment) < 10:
             is_game_over = True
             score.game_over()
-        
 
-    
-        
 
 screen.exitonclick()
